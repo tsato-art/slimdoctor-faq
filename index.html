@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>よくあるご質問 | スリムドクター</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  background: #e8ede9;
+  font-size: 15px;
+}
+.chat-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #e8ede9;
+}
+
+/* ヘッダー */
+.header {
+  background: #2e7d4f;
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.header-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.header-icon img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.header-info h1 { font-size: 15px; font-weight: 700; }
+.header-info p { font-size: 11px; opacity: 0.8; margin-top: 1px; }
+
+/* メッセージエリア */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* メッセージ共通 */
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.msg-row.user { flex-direction: row-reverse; }
+
+.bot-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+.bot-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bubble.bot {
+  background: #fff;
+  border-bottom-left-radius: 4px;
+  color: #222;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.bubble.user {
+  background: #2e7d4f;
+  border-bottom-right-radius: 4px;
+  color: #fff;
+}
+.time {
+  font-size: 10px;
+  color: #aaa;
+  margin: 0 4px 2px;
+  flex-shrink: 0;
+}
+
+/* サジェストボタン */
+.suggest-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  max-width: 85%;
+  margin-left: 40px;
+}
+.suggest-btn {
+  background: #fff;
+  border: 1.5px solid #2e7d4f;
+  color: #2e7d4f;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.suggest-btn:active { background: #eef5f1; }
+
+/* カテゴリ選択 */
+.cat-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  max-width: 90%;
+  margin-left: 40px;
+}
+.cat-btn {
+  background: #fff;
+  border: 1.5px solid #ccc;
+  color: #444;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-btn:active { background: #f0f0f0; }
+
+/* LINE誘導 */
+.line-link {
+  display: inline-block;
+  margin-top: 8px;
+  background: #06c755;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 入力エリア */
+.input-area {
+  flex-shrink: 0;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.input-box {
+  flex: 1;
+  border: 1.5px solid #ddd;
+  border-radius: 22px;
+  padding: 10px 14px;
+  font-size: 15px;
+  outline: none;
+  resize: none;
+  max-height: 100px;
+  line-height: 1.5;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.input-box:focus { border-color: #2e7d4f; }
+.send-btn {
+  width: 40px; height: 40px;
+  background: #2e7d4f;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.send-btn:active { background: #256040; }
+.send-btn svg { pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="chat-wrap">
+  <div class="header">
+    <div class="header-icon"><img src="bot-avatar.png" alt="スリムドクター"></div>
+    <div class="header-info">
+      <h1>スリムドクター サポート</h1>
+      <p>よくあるご質問にお答えします</p>
+    </div>
+  </div>
+
+  <div class="messages" id="messages"></div>
+
+  <div class="input-area">
+    <textarea class="input-box" id="inputBox" placeholder="質問を入力してください" rows="1"></textarea>
+    <button class="send-btn" id="sendBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const FAQ = [
+  { cat: "診察", label: "初診でも大丈夫？", q: "初診でもオンラインで処方できますか？", a: "はい、初診の方でもオンライン診療にて医師の診察を受けていただき、診断の結果に応じてお薬の処方が可能です。当日予約にも対応しており、診察時間はおおよそ10分〜15分程度となりますので、お忙しい方でもご利用いただきやすくなっております。\n\n【発送日の目安】\nご購入頂いてから3営業日以内の発送です（土日祝休み）\n※最短発送を行なっておりますが、「金曜日に購入の場合、最長で翌週水曜日発送」となる場合がございます\n※注文頂いた順番に発送しておりますので個別でご連絡いただいても発送を早めることなどは承れませんのでご了承ください。\n※発送後の到着までの日数は配送地域により異なります。\n当院では、できる限り早くお客様の元にお届けできるよう努めております。", keys: ["初診","初めて","はじめて","初回","最初"] },
+  { cat: "診察", label: "予約方法", q: "オンライン診察の予約はどのようにしますか？", a: "まずはLINEを追加のうえ、メニューより「診察予約」をご選択ください。その後、問診票のご記入をお願いいたします。続いて、画面の案内に従ってご希望の日時をご選択ください。当日予約にも対応しており、診察時間はおおよそ10分〜15分程度となりますので、お忙しい方でもご利用いただきやすくなっております。\n\n※当日キャンセルや相談のみ（お薬の処方なし）の場合はキャンセル料及びご相談料として2,000円がかかります。", keys: ["予約","診察","申し込み","申込","登録","方法","やり方"] },
+  { cat: "診察", label: "診察時間になったら？", q: "診察時間になったらどうしたらよいですか？", a: "診察時間になりましたら、医師よりお電話にてご連絡いたしますので、そのままお待ちください。\n\nなお、診察は順番にご案内しておりますため、前の診察状況によりお電話の時間が前後する場合がございます。あらかじめご了承いただけますと幸いです。\n\nオンライン診療のため、通話が安定する電波状況の良い環境でお待ちいただきますようお願いいたします。お困りのことがございましたら、LINEよりお気軽にご相談ください。", keys: ["診察時間","時間になった","電話","開始","始まり"] },
+  { cat: "診察", label: "急遽キャンセルしたい", q: "診察時間に急遽予定が入って診察を受けられない場合どうしたらよいですか？", a: "診察時間にご都合が合わなくなった場合は、メニューより日程変更またはキャンセルのお手続きをお願いいたします。\n\nなお、以下の場合には当日キャンセル扱いとなり、キャンセル料2,000円が発生いたしますので、あらかじめご了承ください。\n・ご相談のみをご希望の場合\n・ご予約当日にキャンセルされた場合（無断キャンセル・直前キャンセルを含みます）\n・ご予約当日に日時変更をされた場合\n・医師の判断により処方可能であっても、お薬のご購入がなかった場合", keys: ["診察","キャンセル","変更","予定","急遽","当日"] },
+  { cat: "診察", label: "診察前に相談できる？", q: "診察前に質問できますか？", a: "診察前でも、LINEにてご相談いただけます。気になる点やご不明な点がございましたら、お気軽にお問い合わせください。内容を確認のうえ、順次ご案内させていただきます。", keys: ["診察前","事前","相談","質問"] },
+  { cat: "診察", label: "担当医は誰？", q: "診察は誰がしますか？", a: "診察は提携医療機関の医師が行います。\n提携クリニック：ONE CLINIC 恵比寿", keys: ["誰","医師","ドクター","先生","クリニック"] },
+  { cat: "診察", label: "年齢制限は？", q: "18歳未満も診察受けられますか？", a: "メディカルダイエットは18歳未満の方には処方できないため、診察はお断りしております。", keys: ["18歳","未成年","年齢","子ども","子供","高校生","中学生"] },
+  { cat: "診察", label: "持ち物は？", q: "診察時に必要なものはありますか？", a: "診察時には、ご本人確認のため身分証のご提示をお願いしておりますので、あらかじめご準備をお願いいたします。\n\nなお、メディカルダイエットは18歳未満の方には処方できないため、診察はお断りしております。", keys: ["必要","持ち物","身分証","準備","本人確認"] },
+  { cat: "診察", label: "診断書の発行", q: "診断書を発行することはできますか？", a: "当クリニックの医師の診察のうえで診断書を発行することができます。なお、医師の医学的判断により、診断書の発行が妥当でないと判断した場合、発行をお断りすることがあります。\n\n詳細につきましては以下をご確認ください。\n\n・発行手数料\n診断書の発行は診察時、もしくは公式LINEにてお問い合わせください。診察料とは別途で以下の発行手数料が発生します。\n日本語診断書：1通 5,500円（税込）\n英語診断書　：1通 7,700円（税込）\n\n・提供形式\n診断書は電磁的記録（PDFデータ）にて発行・送付いたします。紙媒体での郵送は原則として行っていません。\n\n・キャンセル/返金について\n診断書作成の申請受理後は、申請者の都合によるキャンセルおよび返金は一切受け付けておりません。記載内容に誤りがないよう、申請時に十分ご確認ください。\n\n・免責事項\n発行されたPDFデータの改ざん、複製による不正利用が発覚した場合、当クリニックは一切の責任を負わず、法的措置を講じる場合があります。また、提出先機関がPDF形式での提出を認めていないことによる不利益についても、当クリニックは責任を負いません。", keys: ["診断書","発行","書類"] },
+  { cat: "診察", label: "キャンセル料は？", q: "キャンセルポリシーを教えてください", a: "【診察予約のキャンセル・変更】\n診察の日時変更やキャンセルは予約日時より24時間前までにお願いいたします。\nキャンセルや日程変更はマイページよりお手続きください。\n\n【キャンセル料2,000円が発生するケース】\n・相談だけしたいという場合\n・予約当日にキャンセルされた場合（ノーショー・ドタキャン含む）\n・予約当日に日時変更をされた場合\n・医師の判断により処方可能であってもお薬の購入をされない場合\n\n【返金対象外となるケース】\n・診察の結果、医師が処方不可と判断した場合\n・お薬購入を辞退された場合", keys: ["キャンセルポリシー","キャンセル料","ポリシー","料金","ペナルティ","返金","24時間"] },
+  { cat: "定期便", label: "解約方法", q: "定期購入の解約方法が知りたいです", a: "LINEの「マイページ」から定期購入を解約いただけます。\n\n【定期購入解約の操作方法】\n① リッチメニュー＞よくある質問＞マイページはこちら＞「契約中の定期配送商品」\n②解約したい定期商品名をタップ\n③「定期配送のキャンセル」をタップ\n\n※「次回決済日」の前日までに解約しない場合、次回分が発送されます。", keys: ["解約","やめたい","辞めたい","止めたい","退会","定期","キャンセル","解除"] },
+  { cat: "定期便", label: "1回スキップしたい", q: "定期配送を1回スキップできますか？", a: "LINEの「マイページ」から次回定期配送をスキップいただけます。\n\n【定期配送スキップの操作方法】\n① リッチメニュー＞よくある質問＞マイページはこちら＞「契約中の定期配送商品」\n②スキップしたい定期商品名をタップ\n③「定期配送のスキップ」をタップ\n\n※「次回決済日」の前日までにスキップしない場合、次回分が発送されます。", keys: ["スキップ","1回","一回","休止","一時停止","止める","飛ばす"] },
+  { cat: "定期便", label: "決済後のキャンセル", q: "決済後にキャンセルはできますか？", a: "医薬品は、医療機関の管理を離れた後の安全性や品質を保証することができないため、発送後のキャンセルはお受けできません。保管状況や取り扱い状況によって品質に影響が生じる可能性があるため、患者様に安全にご使用いただくための対応となっております。\n\n・定期便の解約について\n- 次回決済日の5日前までに、マイページよりお手続きをお願いいたします。\n- 定期便の解約にあたり、手数料は発生いたしません。\n- 定期便はいつでも解約が可能です。最低ご利用期間などの制限はございません。", keys: ["決済後","支払い後","発送後","キャンセル","取り消し"] },
+  { cat: "定期便", label: "次回の決済タイミング", q: "定期購入はどのタイミングで次の決済・配送がされますか？", a: "通常、次回発送予定の5〜7日前に自動で決済が行われます。決済完了後すぐに配送されます。\n\n次回決済日はマイページからご確認いただけます。定期購入を一時停止・キャンセルしたい場合は決済日の前日までに行ってください。\n\n【定期配送の間隔】\n・28日定期（注射薬1ヶ月定期）：25日ごとに決済\n・56日定期（注射薬2ヶ月定期）：53日ごとに決済\n・84日定期（注射薬3ヶ月定期）：81日ごとに決済", keys: ["次回","タイミング","いつ","決済","自動","更新","サイクル","間隔","28日","56日","84日"] },
+  { cat: "定期便", label: "用量変更したい", q: "定期購入中ですが、用量変更はできますか？", a: "用量の変更をご希望の場合は、医師による診察が必要となります。お手数ではございますが、診察のご予約をお願いいたします。", keys: ["用量","量","変更","増量","減量","mg","ミリグラム"] },
+  { cat: "配送", label: "届くまで何日？", q: "購入後、いつ届きますか？", a: "ご購入後、3営業日以内（土日祝休み）の発送です。\n土日祝日は発送業務がお休みです。\n発送が完了すると「発送完了通知」がLINEに届きますのでそれまでお待ちください。\n\n【発送日の目安】\nご購入頂いてから3営業日以内の発送です（土日祝休み）\n金 / 土 / 日曜日のご購入の場合 → 週明けの月〜水曜日に発送\n\n※最短発送を行なっておりますが、「金曜日に購入の場合、最長で翌週水曜日発送」となる場合がございます\n※注文頂いた順番に発送しておりますので個別でご連絡いただいても発送を早めることなどは承れませんのでご了承ください。\n※発送後の到着までの日数は配送地域により異なります。\n\n【プライバシー配送について】\nご家族に知られたくないなどの場合は「営業所留め」や「直接受け取り」も可能です。ご希望の場合は、発送前にLINEにてご連絡ください。\n\n当院では、できる限り早くお客様の元にお届けできるよう努めております。", keys: ["届く","いつ","発送","到着","日数","何日","配送","届きます"] },
+  { cat: "配送", label: "配送業者は？", q: "どのように配送されますか？", a: "クール便はヤマト運輸にて配送を行います（沖縄は日本郵政のゆうパック）。通常商品は日本郵便のクリックポストで配送されます。クール便で適切な温度管理のもと配送し、品質保持に配慮した状態でお届けします。配送業者の指定・日時指定は承れません。", keys: ["配送方法","配送","クール","郵便","業者","どこ","ヤマト","ヤマト運輸","クリックポスト","運輸"] },
+  { cat: "配送", label: "不在で返送された", q: "不在で商品が返送されてしまった場合、どうなりますか？", a: "返送された場合の対応手順は以下の通りです。\n\n1. お客様へ連絡し、送り先の確認を行います。\n2. 7日間以内に連絡＆確認が取れない場合は、再配送は不可となります。\n3. 再送する場合の往復配送料（再送料2,000円）はお客様にご負担いただきます。", keys: ["不在","返送","受け取れ","受取れ","留守","戻った","戻って","再送"] },
+  { cat: "配送", label: "営業所留め", q: "営業所留めは可能ですか？", a: "可能です。ご希望の場合は決済完了後「1時間以内」を目安に下記のテンプレートを公式LINEへご連絡をお願いします。1時間を過ぎてしまうと配送手続きの関係でお受けできない場合がございますのでご了承ください。\n\nーーーーーーーーーーーーー\n【ヤマト営業所留め希望テンプレート】\n■配送先：営業所希望\n■ご希望の営業所名：\n■ご希望の営業所コード：\n■ご希望のヤマト運輸営業所の住所：\nーーーーーーーーーーーーー\n\n▶ヤマト営業所検索：https://locations.kuronekoyamato.co.jp/p/yamato01\n\n【営業所留めの注意点】\n必ず事前に最寄りのヤマト運輸に冷蔵保管が可能かご確認ください。冷蔵保存が必要な医薬品を「営業所留め」する場合、ヤマト運輸の営業所によっては冷蔵設備がなく常温保管となる可能性があります。また、マンジャロに同梱されている取扱説明書には「冷蔵庫で保管できない場合、本剤は30℃以下の室温で21日間まで保存できます」との記載がございます。冷蔵保存が基本となりますが、上記条件を満たす場合は品質に問題なく使用できますのでご安心くださいませ。", keys: ["営業所留め","ヤマト","局留め","郵便局留め","局留","プライバシー","バレたくない","住所","受け取り"] },
+  { cat: "配送", label: "日時指定したい", q: "受取りの日時指定はできますか？", a: "日時指定はできません。発送後にマイページに表示される伝票番号でヤマト運輸のサイトから自身にて調整をお願いします。\n\n・マイページ：https://liff.line.me/2008010109-jB0RdEAy/mypage\n・ヤマト運輸：https://toi.kuronekoyamato.co.jp/cgi-bin/tneko\n\n注意点：荷物の受取りができずに当院にお薬が返送となった場合の再送料は2,000円となります。", keys: ["日時指定","時間指定","指定","午前","午後","時間帯","ヤマト","伝票"] },
+  { cat: "配送", label: "針の捨て方", q: "注射針はどのように処分すれば良いですか？", a: "廃棄方法はお住まいの自治体により異なります。以下順番で確認していただけますと幸いです。\n\n①一般家庭用ゴミとして廃棄して良い自治体にお住まいの場合は、自治体の指示に従った方法で廃棄してください。\n②一般家庭用ゴミで廃棄できない場合は、所定のマークのついた薬局へお持ちすれば回収していただけます。\n③お近くに回収してくれる薬局がない場合は、送料自己負担となりますがスリムドクターまでご送付ください。こちらで処分することが可能です。\n\n※針一体型の製剤でない場合は針をペットボトルなどに溜めて、まとめて廃棄するようお願いします。", keys: ["針","注射針","ニードル","処分","廃棄","捨て"] },
+  { cat: "お薬", label: "薬の保管方法", q: "マンジャロの保管方法は？", a: "マンジャロは冷蔵庫（2〜8℃）での保管が必要です。凍結した場合、成分が変性し薬効が低下する可能性があるほか、注入器が破損するおそれがありますので、冷凍は避けてください。\n\nなお、冷蔵庫での保管が難しい場合には、室温（30℃以下）であれば最長3週間（21日間）まで保管が可能です。\n\n※痛みが強い場合は、打つ直前に常温に戻してからの使用で軽減します。", keys: ["保管","冷蔵","保存","冷やす","常温"] },
+  { cat: "お薬", label: "薬の廃棄方法", q: "マンジャロの廃棄方法は？", a: "マンジャロの使用済み注射器および針は、医療廃棄物に該当いたします。廃棄の際は、お住まいの市区町村の規則に従って適切に処分をお願いいたします。\n\n可燃ごみとして廃棄される場合は、以下の方法をご確認のうえ、正しい手順で廃棄してください。\n・使用済みの針は、必ず針キャップを装着した状態で、牛乳パックなどの固い容器に入れ、しっかりと封をしてください。その後、ポリ袋等に入れて密閉してください。\n・針を入れた容器および使用済みのマンジャロ注射器は、ゴミ用のポリ袋に入れ、一般可燃ごみとして廃棄してください。\n\n※廃棄の際は、針が確実に装着・保護されていることをご確認ください。\n※ビン・缶などリサイクルに回る可能性のある容器には入れないでください。\n※ご不明な点がございましたら、お住まいの市区町村の「一般廃棄物窓口」へお問い合わせください。\n※当院にて廃棄をご希望の場合は、LINEよりご依頼ください。なお、配送料は患者様のご負担となりますので、あらかじめご了承ください。", keys: ["廃棄","捨て","処分","ゴミ","ごみ","空容器"] },
+  { cat: "お薬", label: "薬が合わない・体調不良", q: "お薬が合わない・体調不良の場合はどうしたらいいですか？", a: "十分な効果を感じないのであればお薬を変更することで改善する可能性があるので、再診にてご相談ください。\n\nもし、副作用や体調不良があるようでしたら、ただちにお薬の服用を中止して再診いただくか、お近くのクリニックを受診いただきますようお願いいたします。", keys: ["合わない","効かない","副作用","体調不良","気持ち悪い","吐き気","効果","体調","不調"] },
+  { cat: "お薬", label: "他の薬と併用できる？", q: "他のサプリやお薬と併用できますか？", a: "他のサプリメントやお薬との併用につきましては、事前に問診票へご記載のうえ、診察時に医師へご相談ください。飲み合わせによっては、ご希望のお薬を処方できない場合がございますので、あらかじめご了承ください。また、診察後につきましても、LINEにてご相談いただけましたら、医師に確認のうえ返信いたします。", keys: ["併用","サプリ","他の薬","飲み合わせ","一緒","組み合わせ"] },
+  { cat: "お薬", label: "注射を忘れた", q: "マンジャロの注射を忘れてしまった場合どうすればいいですか？", a: "次の投与予定日までのタイミングで対応が変わります。\n\n【3日以上の場合】\nすぐに1回分を投与し、その後はあらかじめ決められた曜日に投与してください。\n\n【3日未満の場合】\n投与せず、次のあらかじめ定めた曜日に投与してください。\n\n忘れた分を埋め合わせはしないようお願いいたします。", keys: ["忘れ","打ち忘れ","注射忘れ","飲み忘れ","忘れた","うっかり"] },
+  { cat: "お薬", label: "いつ打てばいい？", q: "マンジャロを投与するタイミングはいつがいいですか？", a: "週に1回、同じ曜日・同じ時間帯を目安に投与していただくことを推奨しています。投与のタイミングは、食事の影響を受けにくいため、食前・食後いずれのタイミングでもご使用いただけますが、継続しやすい時間帯に設定していただくことをおすすめいたします。", keys: ["タイミング","いつ","食前","食後","曜日","週","打つ時"] },
+  { cat: "料金", label: "支払い方法", q: "支払い方法は何がありますか？", a: "以下の決済手段が利用可能です。\n\n① クレジットカード（注文時決済）\n② デビットカード（注文時即時引き落とし）\n③ ApplePay / GooglePay（注文時決済）\n④ 銀行振込（注文後1週間以内・振込手数料はお客様負担）\n\n⑤ atone翌月払い（クレカ不要の後払い）\n・翌月1〜3日に請求通知\n・支払い方法と期限：\n  コンビニ端末/銀行ATM → 翌月10日まで\n  電子バーコード → 翌月10日まで\n  はがき請求書 → 翌月20日まで\n  口座振替 → 翌月27日\n・手数料あり（詳細はatone公式サイト参照）\n\n⑥ 後払い（コンビニ/銀行ATM）\n・携帯番号とメールアドレスのみで利用可能\n・注文確定翌日に支払い番号をSMS/メールで通知\n・10日後までにコンビニ・銀行ATMで支払い\n・手数料あり\n・未成年の場合は法定代理人の同意が必要", keys: ["支払い","決済","クレカ","クレジット","PayPay","ペイ","振込","後払い","atone","コンビニ","銀行"] },
+  { cat: "料金", label: "診察料・送料は？", q: "診察料や送料はいくらですか？", a: "当クリニックでは、診察料および送料は無料でご案内しております。基本的には追加費用のご負担なくご利用いただけます。\n\nただし、受取りができず当院へ返送となり再度配送の場合は再送料2,000円となります。\n\nお薬の料金につきましては別途発生するため、詳細は料金ページをご確認ください。", keys: ["送料","診察料","無料","料金","いくら","値段","費用","再送料"] },
+  { cat: "料金", label: "クーポンの使い方", q: "クーポンはどのタイミングで使いますか？", a: "クーポンをお持ちの場合は、薬剤購入時にご使用ください。薬剤のご購入はオンライン診療をご受診いただいた方に限らせていただいております。まだ受診を行ったことがない方は、受診後の薬剤購入時にご利用いただけます。\n\nご購入手続きの決済画面にてクーポンコードの入力欄が表示されますので、該当欄にご入力のうえご利用ください。", keys: ["クーポン","割引","コード","プロモ"] },
+  { cat: "料金", label: "決済後のキャンセル", q: "定期便を決済後にキャンセルはできますか？", a: "医薬品は、医療機関の管理を離れた後の安全性や品質を保証することができないため、発送後のキャンセルはお受けできません。保管状況や取り扱い状況によって品質に影響が生じる可能性があるため、患者様に安全にご使用いただくための対応となっております。\n\n・定期便の解約について\n- 次回決済日の5日前までに、マイページよりお手続きをお願いいたします。\n- 定期便の解約にあたり、手数料は発生いたしません。\n- 定期便はいつでも解約が可能です。最低ご利用期間などの制限はございません。", keys: ["定期","決済後","キャンセル","返金","取り消し"] },
+  { cat: "料金", label: "カード決済が失敗する", q: "クレジットカードの決済が失敗してしまいます", a: "クレジットカード決済が正常に処理されない場合、以下のような原因が考えられます。\n\n【よくある原因】\n・クレジットカードの有効期限が切れている\n・クレジットカードの月間利用上限に達している\n・クレジットカードのセキュリティ設定が基準を満たしていない\n\n上記に該当しない場合や詳細につきましては、ご利用のクレジットカード会社へお問い合わせいただきますようお願いいたします。お急ぎの場合は、別の有効なクレジットカードをご登録のうえ、再度お手続きをお試しください。", keys: ["決済失敗","エラー","使えない","カード","失敗","通らない"] },
+  { cat: "料金", label: "返品したい", q: "商品の返品はできますか？", a: "一度お客様のお手元に届いたお薬につきましては、品質および安全性の観点から、原則として返品は承っておりません。医薬品は適切な保管環境や取り扱いが重要であり、医療機関の管理を離れた後は品質を保証することができないため、このような対応とさせていただいております。\n\nなお、万が一お届けした商品に不備や誤配送、破損等がございました場合には、状況を確認のうえ対応させていただきますので、お手数をおかけいたしますが、LINEにて不備の内容が分かるお写真を添えてご連絡くださいますようお願いいたします。", keys: ["返品","返金","返却","返って","交換"] },
+  { cat: "その他", label: "問い合わせ方法", q: "お問い合わせをしたいです", a: "当クリニックでは、オンライン診療に関するご質問・ご相談をLINEにて受け付けております。ご利用方法や料金、処方に関する内容など、ご不明な点がございましたら、お気軽にお問い合わせください。診療時間外におきましても、お問い合わせは随時受け付けております。内容を確認のうえ、順次ご返信いたします。", keys: ["問い合わせ","連絡","メール","電話","聞きたい","contact"] },
+  { cat: "その他", label: "個人情報の扱い", q: "個人情報はどのように扱われていますか？", a: "弊社は、個人情報の適切な取扱いについて組織として取り組むためにプライバシーポリシーを定めています。また、プライバシーポリシーを従業員に周知し、個人情報の保護に努めます。詳細はプライバシーポリシーをご確認ください。", keys: ["個人情報","プライバシー","情報","データ","取り扱い"] },
+];
+
+const CAT_LABELS = {
+  "診察": "🩺 診察について",
+  "定期便": "📦 定期便について",
+  "配送": "🚚 配送について",
+  "お薬": "💊 お薬について",
+  "料金": "💳 料金・お支払い",
+  "その他": "❓ その他",
+};
+
+function getTime() {
+  const d = new Date();
+  return `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+function searchFaq(input) {
+  const text = input.toLowerCase();
+  const scored = FAQ.map(item => {
+    let score = 0;
+    // キーワードマッチ
+    item.keys.forEach(k => {
+      if (text.includes(k.toLowerCase())) score += 3;
+    });
+    // 質問文マッチ
+    const qWords = item.q.replace(/[？?。、]/g,'').split('');
+    let matchLen = 0;
+    for (let i = 0; i < text.length - 1; i++) {
+      const bigram = text[i] + text[i+1];
+      if (item.q.includes(bigram) || item.a.includes(bigram)) matchLen++;
+    }
+    score += matchLen * 0.5;
+    // カテゴリマッチ
+    if (text.includes(item.cat)) score += 2;
+    return { item, score };
+  }).filter(x => x.score > 0).sort((a,b) => b.score - a.score);
+  return scored;
+}
+
+const messagesEl = document.getElementById('messages');
+
+function addMessage(type, content, time) {
+  const row = document.createElement('div');
+  row.className = `msg-row ${type}`;
+  const t = time || getTime();
+
+  if (type === 'bot') {
+    row.innerHTML = `
+      <div class="bot-avatar"><img src="bot-avatar.png" alt="bot"></div>
+      <div class="bubble bot">${content}</div>
+      <div class="time">${t}</div>`;
+  } else {
+    row.innerHTML = `
+      <div class="time">${t}</div>
+      <div class="bubble user">${escHtml(content)}</div>`;
+  }
+  messagesEl.appendChild(row);
+  scrollBottom();
+  return row;
+}
+
+function showAnswer(item) {
+  setTimeout(() => {
+    addMessage('bot', linkify(escHtml(item.a)).replace(/\n/g,'<br>'));
+    // 同カテゴリの関連質問を必ず表示
+    const related = FAQ.filter(f => f.cat === item.cat && f.q !== item.q).slice(0, 3);
+    setTimeout(() => {
+      addMessage('bot', '他にも気になることはありますか？👇');
+      addSuggests(related, true);
+    }, 500);
+  }, 300);
+}
+
+function addSuggests(items, withLine) {
+  const wrap = document.createElement('div');
+  wrap.className = 'suggest-wrap';
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'suggest-btn';
+    btn.textContent = item.label || item.q;
+    btn.onclick = () => {
+      wrap.remove();
+      addMessage('user', item.label || item.q);
+      showAnswer(item);
+    };
+    wrap.appendChild(btn);
+  });
+  // 別カテゴリを見るボタン
+  const catBtn = document.createElement('button');
+  catBtn.className = 'suggest-btn';
+  catBtn.textContent = '📋 別のカテゴリを見る';
+  catBtn.onclick = () => {
+    wrap.remove();
+    addMessage('user', '別のカテゴリを見る');
+    setTimeout(() => {
+      addMessage('bot', 'カテゴリを選んでください👇');
+      addCatButtons();
+    }, 300);
+  };
+  wrap.appendChild(catBtn);
+  messagesEl.appendChild(wrap);
+  scrollBottom();
+}
+
+function addCatButtons() {
+  const wrap = document.createElement('div');
+  wrap.className = 'cat-wrap';
+  Object.entries(CAT_LABELS).forEach(([cat, label]) => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn';
+    btn.textContent = label;
+    btn.onclick = () => {
+      wrap.remove();
+      addMessage('user', label);
+      const items = FAQ.filter(f => f.cat === cat);
+      setTimeout(() => {
+        addMessage('bot', `${label}についてのよくある質問です。\n知りたい質問をタップしてください👇`);
+        addSuggests(items, false);
+      }, 300);
+    };
+    wrap.appendChild(btn);
+  });
+  messagesEl.appendChild(wrap);
+  scrollBottom();
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function linkify(str) {
+  return str.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#2e7d4f;word-break:break-all;">$1</a>');
+}
+
+function scrollBottom() {
+  setTimeout(() => { messagesEl.scrollTop = messagesEl.scrollHeight; }, 50);
+}
+
+// カテゴリキーワードマップ
+const CAT_KEYS = {
+  "診察": ["診察","受診","予約","初診","キャンセル","診断","医師","先生"],
+  "定期便": ["定期","定期便","定期購入","解約","スキップ","用量","サイクル"],
+  "配送": ["配送","配達","届く","発送","荷物","クール便","不在","局留め","営業所","日時指定","郵便","ヤマト","ヤマト運輸","クリックポスト","伝票"],
+  "お薬": ["薬","お薬","マンジャロ","注射","副作用","保管","廃棄","投与","併用"],
+  "料金": ["料金","支払い","決済","費用","値段","クレカ","クレジット","返品","クーポン","送料","無料"],
+  "その他": ["問い合わせ","個人情報","プライバシー"],
+};
+
+function matchCategory(text) {
+  const t = text.toLowerCase();
+  for (const [cat, keys] of Object.entries(CAT_KEYS)) {
+    if (keys.some(k => t.includes(k))) return cat;
+  }
+  return null;
+}
+
+function showCategory(cat) {
+  const label = CAT_LABELS[cat];
+  const items = FAQ.filter(f => f.cat === cat);
+  addMessage('bot', `${label}についてのよくある質問です。\n知りたい質問をタップしてください👇`);
+  addSuggests(items, false);
+}
+
+function handleSend() {
+  const box = document.getElementById('inputBox');
+  const text = box.value.trim();
+  if (!text) return;
+  box.value = '';
+  box.style.height = '';
+
+  addMessage('user', text);
+
+  setTimeout(() => {
+    // まずカテゴリキーワードに一致するか確認
+    const catMatch = matchCategory(text);
+    if (catMatch) {
+      showCategory(catMatch);
+      return;
+    }
+
+    const results = searchFaq(text);
+    if (results.length === 0) {
+      addMessage('bot', `「${escHtml(text)}」に関するFAQが見つかりませんでした。\n\nカテゴリから探すか、LINEでお問い合わせください👇`);
+      addCatButtons();
+      const lineRow = document.createElement('div');
+      lineRow.className = 'suggest-wrap';
+      lineRow.innerHTML = `<a class="line-btn" href="https://line.me/R/ti/p/@789twutg" target="_blank">💬 LINEで問い合わせる</a>`;
+      messagesEl.appendChild(lineRow);
+      scrollBottom();
+    } else if (results[0].score >= 3) {
+      showAnswer(results[0].item);
+    } else {
+      // 曖昧：候補を提示
+      const candidates = results.slice(0, 4).map(r => r.item);
+      addMessage('bot', `こちらの質問でしょうか？👇`);
+      addSuggests(candidates, false);
+    }
+  }, 400);
+}
+
+// 初期メッセージ
+setTimeout(() => {
+  addMessage('bot', 'こんにちは！スリムドクターのサポートBotです😊\n\nご質問をテキストで入力するか、カテゴリから選んでください。');
+  addCatButtons();
+}, 300);
+
+// 送信ボタン
+document.getElementById('sendBtn').onclick = handleSend;
+
+// Enterキー送信
+document.getElementById('inputBox').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    handleSend();
+  }
+});
+
+// テキストエリア自動リサイズ
+document.getElementById('inputBox').addEventListener('input', function() {
+  this.style.height = '';
+  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+});
+</script>
+</body>
+</html>
